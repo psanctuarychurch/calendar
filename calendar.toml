@@ -1,0 +1,31 @@
+# This calendar. The template's README says what each line does.
+[calendar]
+name = "Psanctuary Church Calendar"
+home = "Psanctuary Church"
+description = "Psanctuary Church's gatherings, as its own pages publish them, in your own time zone and calendar app."
+base_url = "https://psanctuarychurch.github.io/calendar/"
+default_timezone = "America/New_York"
+id_domain = "psanctuarychurch.github.io"
+storage_prefix = "psanctuarychurch-calendar-"
+language = "en"
+theme_key = ""
+join_note = ""
+
+[site]
+# How this calendar wears its home: kit (the home's arrival kit, from its own address), copy (a small copy of
+# the home's bar in theme/, checked by scripts/porch-drift.py), or own. README.md, "Wearing a home's site".
+mode = "kit"
+porch = "https://psanctuarychurch.github.io/"
+short_name = "Psanctuary Church Calendar"
+
+[window]
+past_days = 7
+future_days = 400
+
+[privacy]
+# Patterns (regular expressions) no event may carry, on top of the template's own: join links, passcodes,
+# email addresses and phone numbers are always refused.
+forbid = []
+
+[words]
+nothing = "Nothing is published here yet. When Psanctuary Church publishes a gathering on its own pages, it will be here."
