@@ -53,6 +53,13 @@ The build refuses, anywhere in an event (title, place, summary, links, text):
 A calendar adds its own patterns in `calendar.toml` under `[privacy] forbid`. The same check runs again over every
 built file. Each event links to its community's own page for how to join.
 
+## Closed and private events
+
+A closed meeting that its community publishes itself may be listed here as the community writes it, with no way in.
+Anything more, and any event the community does not publish, stays out of this repository. A home that needs to keep such
+events has a private lane: [`PRIVATE-LANE.md`](PRIVATE-LANE.md). The build refuses a private lane's file here, in a draft
+or a retired event too.
+
 ## The file's name and place
 
 `events/2026/2026-12-20-sunday-gathering.md`: the folder is the year of the first day, the name starts with the
