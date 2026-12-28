@@ -81,3 +81,52 @@
 .cal-kit-top .cal-brand { flex: none; }
 /* On a phone the brand takes its own row, so nothing is pushed off the screen. */
 @media (max-width: 40rem) { .cal-kit-top .cal-top-in { flex-wrap: wrap; } }
+
+/* ------------------------------------------------------------------------------------------------------------------
+   The calendar's own look: an order of service by candlelight (Dec 28, 2026). The next gathering is set out first and
+   largest, the ones after it follow in plain lines, centred as a printed order of service is, with this home's spore
+   dust as the rules between them. A warm light falls from the top of the page. Amber leads, as on the home's own
+   pages; the church's blue is the second voice, only where something is marked. Nothing moves. The colours, in all
+   three of this home's lights, are the arrival kit's (/arrival/org.css). */
+:root { --second: #8db8ea; --dust: radial-gradient(circle, var(--perf, #a88bc980) 1.1px, transparent 1.6px) 0 50% / 9px 3px repeat-x; }
+:root[data-theme="paper"] { --second: #1d4f91; }
+html body.cal-body { background: radial-gradient(46rem 34rem at 50% -6rem, color-mix(in srgb, var(--accent) 24%, transparent), transparent 72%), var(--background); }
+:root[data-theme="paper"] body.cal-body { background: radial-gradient(46rem 34rem at 50% -6rem, color-mix(in srgb, #e2b45a 34%, transparent), transparent 72%), var(--background); }
+
+/* The welcome, under half a print rising, as the home's cards draw it. */
+.cal-body .cal-intro { text-align: center; padding: 0 0 2.25rem; }
+.cal-body .cal-intro::before, .cal-event-page .cal-event::before { content: ""; display: block; width: 15rem; height: 7.5rem; margin: 0 auto 1.1rem;
+  background: radial-gradient(circle at 50% 100%, transparent 0 1.9rem, var(--accent) 1.95rem 2.1rem, transparent 2.15rem),
+    repeating-conic-gradient(from -90deg at 50% 100%, color-mix(in srgb, var(--accent) 80%, transparent) 0deg 0.7deg, transparent 1.5deg 5deg);
+  -webkit-mask: radial-gradient(circle at 50% 100%, transparent 0 1.8rem, #000 1.85rem 2.2rem, transparent 2.25rem 2.7rem, #000 2.9rem, transparent 7.3rem);
+  mask: radial-gradient(circle at 50% 100%, transparent 0 1.8rem, #000 1.85rem 2.2rem, transparent 2.25rem 2.7rem, #000 2.9rem, transparent 7.3rem); }
+.cal-body .cal { padding-top: 0.5rem; }
+.cal-body .cal h1 { font-weight: 400; }
+.cal-body .cal h2 { font-weight: 400; font-size: 1.5rem; }
+.cal-body .cal-lead { margin-inline: auto; }
+.cal-body .cal-kicker { color: var(--accent); }
+.cal-event-page .cal-event { margin-inline: auto; }
+.cal-event-page .cal-kicker, .cal-event-page .cal h1, .cal-event-page .cal-lead { text-align: center; }
+
+/* The order of service. */
+.cal-body .cal-board { border-radius: 14px; }
+.cal-body .cal-list, .cal-body .cal-day-detail { text-align: center; max-width: 44rem; margin-inline: auto; }
+.cal-body .cal-day { margin: 2rem 0 0; padding: 0 0 0.9rem; border: 0; font-size: 1.05rem; font-weight: 400; color: var(--accent); background: var(--dust); background-position: 0 100%; }
+.cal-body .cal-items { gap: 0; }
+.cal-body .cal-item { display: block; background: transparent; border: 0; border-radius: 0; padding: 1rem 0.5rem; }
+.cal-body .cal-item + .cal-item { background: var(--dust); background-position: 0 0; }
+.cal-body .cal-when { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.7rem; }
+.cal-body .cal-title { font-size: 1.3rem; font-weight: 400; margin: 0.15rem 0; }
+.cal-body .cal-meta, .cal-body .cal-acts { justify-content: center; }
+.cal-body .cal-meta { margin-top: 0.45rem; }
+.cal-body .cal-tag { color: var(--second); background: transparent; border-color: color-mix(in srgb, var(--second) 45%, transparent); }
+/* The next one: first and largest, in the light. */
+.cal-body .cal-list > .cal-day:first-child { background: none; font-size: 1.35rem; padding-bottom: 0.6rem; }
+.cal-body .cal-list > .cal-day:first-child + .cal-items > .cal-item:first-child { padding: 1.8rem 1.25rem 1.6rem; border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--border)); border-radius: 14px;
+  background: radial-gradient(24rem 12rem at 50% 0, color-mix(in srgb, var(--accent) 16%, transparent), transparent 75%), var(--background); }
+.cal-body .cal-list > .cal-day:first-child + .cal-items > .cal-item:first-child .cal-title { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.15; }
+.cal-body .cal-list > .cal-day:first-child + .cal-items > .cal-item:first-child .cal-time { font-size: 1.25rem; }
+.cal-body .cal-list > .cal-day:first-child + .cal-items > .cal-item:first-child .cal-sum { font-size: 1.1rem; }
+.cal-body .cal-more-wrap { text-align: center; }
+.cal-body .cal-cell.cal-today { border-color: var(--second); box-shadow: inset 0 0 0 1px var(--second); }
+@media (max-width: 40rem) { .cal-body .cal-intro::before { height: 5.5rem; } }
